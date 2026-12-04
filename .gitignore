@@ -1,0 +1,4 @@
+.DS_Store
+skins/
+result.json
+__pycache__/
