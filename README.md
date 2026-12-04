@@ -37,6 +37,6 @@ three.js 0.160 通过 jsdelivr 加载，不需要构建。
 
 ## 许可
 
-代码和角色模型用 MIT 协议，见 [LICENSE](LICENSE)。Clawd 原版模型来自 Yousuf Amanuel 的 clawd-mochi（MIT）。
+代码和角色模型用 MIT 协议，见 [LICENSE](LICENSE)。Clawd 原版模型来自 Yousuf Amanuel 的 clawd-mochi（MIT），原许可声明见 [NOTICE](NOTICE)。
 
 Clawd 是 Anthropic 的吉祥物；初音未来、洛天依、重音Teto、MyGO!!!!!、Ave Mujica 的角色版权归各自权利方所有。本项目是非官方同人作品，MIT 只覆盖本仓库的代码和模型文件，不授予任何角色或商标的权利。

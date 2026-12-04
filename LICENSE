@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-
-The original Clawd models in `3mf/` and the meshes derived from them in
-`models/` come from https://github.com/yousifamanuel/clawd-mochi and are
-used under its MIT License:
-
-Copyright (c) 2026 Yousuf Amanuel
-
-(The permission notice and disclaimer above apply.)
