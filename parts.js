@@ -86,8 +86,15 @@ export const CHARACTERS = {
     colors: { body: '#a46cc0', eye: '#111111', shine: '#ffffff', blush: '#ff9fd0', hair: '#8d57a8', earring: '#ff9ad5', mouth: '#3a1f45' },
     features: ['shortLocks', 'earrings', 'catMouth'],
   },
+
+  kagami: {
+    name: 'kagami', group: '原创',
+    colors: { body: '#f3f3f5', eye: '#111111', shine: '#ffffff', blush: '#ffc4d0', hair: '#d6d6db', ear: '#1d1d21', earInner: '#e6e6ea',
+              sockDark: '#3e3e44', sockMid: '#86868d', sockLight: '#c4c4ca' },
+    features: ['shortLocks', 'catEars', 'backHairShort', 'armSock', 'legSock'],
+  },
 };
-export const GROUPS = ['VOCALOID', 'MyGO!!!!!', 'Ave Mujica'];
+export const GROUPS = ['VOCALOID', 'MyGO!!!!!', 'Ave Mujica', '原创'];
 
 /* ---------------- 几何 ---------------- */
 // 返回 [{name, x, y, z, role, obj}]
@@ -102,8 +109,18 @@ export function geometry(who) {
 
   // Clawd 本体
   add('body', BODY.x, BODY.y, BODY.z, 'body');
-  ARMS.forEach((a, i) => add('arm' + i, a, ARM_Y, BODY.z, 'body'));
-  LEGS.forEach((l, i) => add('leg' + i, l, LEG_Y, BODY.z, 'body'));
+  // 分段上色：从下往上 [[y0, y1, role], ...]
+  const striped = (name, x, segs) => segs.forEach(([y0, y1, role], k) => add(`${name}_${k}`, x, [y0, y1], BODY.z, role));
+  ARMS.forEach((a, i) => {
+    if (i === 0 && F.has('armSock'))      // 角色右手（屏幕左）：黑灰渐变的袖口
+      striped('arm0', a, [[ARM_Y[0], 2.6, 'sockDark'], [2.6, 5.4, 'sockMid'], [5.4, 7.8, 'sockLight'], [7.8, ARM_Y[1], 'body']]);
+    else add('arm' + i, a, ARM_Y, BODY.z, 'body');
+  });
+  LEGS.forEach((l, i) => {
+    if (i === 3 && F.has('legSock'))      // 角色左外侧腿（屏幕右）：中段一块深灰
+      striped('leg3', l, [[LEG_Y[0], -21.8, 'sockLight'], [-21.8, -17.2, 'sockDark'], [-17.2, -15.2, 'sockMid'], [-15.2, LEG_Y[1], 'body']]);
+    else add('leg' + i, l, LEG_Y, BODY.z, 'body');
+  });
   // 眼睛（原版位置）+ 高光
   add('eyeR', EYES[0], EYE_Y, EYE_Z, 'eyeR');
   add('eyeL', EYES[1], EYE_Y, EYE_Z, 'eyeL');
@@ -187,10 +204,11 @@ export function geometry(who) {
   if (F.has('backHairShort')) add('back_hair', [-EDGE - 1, EDGE + 1], [2, TOP + 1], [BACK - 2, BACK], 'hair');
 
   /* ---- 小特征 ---- */
-  if (F.has('catEars')) {                 // 乐奈：猫耳
-    mirror('ear_base', [9, 18], [TOP, TOP + 3.5], [-3, 3], 'body');
-    mirror('ear_mid', [10.5, 16.5], [TOP + 3.5, TOP + 6], [-2.5, 2.5], 'body');
-    mirror('ear_tip', [12.5, 14.5], [TOP + 6, TOP + 7.8], [-2, 2], 'body');
+  if (F.has('catEars')) {                 // 猫耳（乐奈同色，kagami 是黑耳朵）
+    const er = C.colors.ear ? 'ear' : 'body';
+    mirror('ear_base', [9, 18], [TOP, TOP + 3.5], [-3, 3], er);
+    mirror('ear_mid', [10.5, 16.5], [TOP + 3.5, TOP + 6], [-2.5, 2.5], er);
+    mirror('ear_tip', [12.5, 14.5], [TOP + 6, TOP + 7.8], [-2, 2], er);
     mirror('ear_in1', [11, 16], [TOP + 0.8, TOP + 3.5], [3, 3.3], 'earInner');
     mirror('ear_in2', [12, 15], [TOP + 3.5, TOP + 5.5], [2.5, 2.8], 'earInner');
   }
